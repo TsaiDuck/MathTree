@@ -1,0 +1,27 @@
+{
+  "name": "shulin-study-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/sync-content.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/sync-content.mjs && node scripts/validate-content.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync-content": "node scripts/sync-content.mjs",
+    "publish": "node scripts/publish.mjs",
+    "watch": "node scripts/watch-content.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.13",
+    "katex": "^0.19.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "overrides": {
+    "katex": "$katex"
+  }
+}

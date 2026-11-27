@@ -1,0 +1,232 @@
+@import "katex/dist/katex.min.css";
+
+:root[data-theme="light"] {
+  --sl-color-white: hsl(154, 28%, 12%);
+  --sl-color-gray-1: hsl(154, 24%, 15%);
+  --sl-color-gray-2: hsl(154, 18%, 22%);
+  --sl-color-gray-3: hsl(154, 12%, 36%);
+  --sl-color-gray-4: hsl(154, 9%, 50%);
+  --sl-color-gray-5: hsl(150, 16%, 76%);
+  --sl-color-gray-6: hsl(145, 34%, 91%);
+  --sl-color-gray-7: hsl(145, 42%, 97%);
+  --sl-color-black: hsl(140, 38%, 99%);
+  --sl-color-accent-high: hsl(153, 56%, 26%);
+  --sl-color-accent: hsl(151, 50%, 43%);
+  --sl-color-accent-low: hsl(150, 51%, 90%);
+  --sl-color-text-accent: hsl(153, 52%, 30%);
+  --sl-color-bg: hsl(140, 32%, 99%);
+  --sl-color-bg-nav: hsl(146, 44%, 96%);
+  --sl-color-bg-sidebar: hsl(145, 34%, 98%);
+  --sl-color-bg-inline-code: hsl(148, 34%, 91%);
+  --sl-color-bg-accent: hsl(151, 50%, 43%);
+  --sl-color-hairline-light: hsl(149, 24%, 84%);
+  --sl-color-hairline: hsl(149, 26%, 88%);
+  --sl-color-hairline-shade: hsl(149, 22%, 82%);
+  --sl-color-backdrop-overlay: hsla(153, 26%, 18%, 0.55);
+}
+
+:root[data-theme="dark"] {
+  --sl-color-white: hsl(145, 38%, 98%);
+  --sl-color-gray-1: hsl(145, 31%, 93%);
+  --sl-color-gray-2: hsl(145, 20%, 82%);
+  --sl-color-gray-3: hsl(145, 12%, 62%);
+  --sl-color-gray-4: hsl(145, 11%, 43%);
+  --sl-color-gray-5: hsl(148, 24%, 25%);
+  --sl-color-gray-6: hsl(150, 31%, 15%);
+  --sl-color-black: hsl(153, 37%, 7%);
+  --sl-color-accent-high: hsl(148, 65%, 82%);
+  --sl-color-accent: hsl(151, 57%, 60%);
+  --sl-color-accent-low: hsl(153, 47%, 20%);
+  --sl-color-text-accent: hsl(148, 65%, 78%);
+  --sl-color-bg: hsl(153, 35%, 8%);
+  --sl-color-bg-nav: hsl(153, 33%, 11%);
+  --sl-color-bg-sidebar: hsl(153, 35%, 9%);
+  --sl-color-bg-inline-code: hsl(151, 25%, 18%);
+  --sl-color-bg-accent: hsl(148, 65%, 82%);
+  --sl-color-hairline-light: hsl(150, 22%, 22%);
+  --sl-color-hairline: hsl(150, 26%, 15%);
+  --sl-color-hairline-shade: hsl(153, 37%, 7%);
+  --sl-color-backdrop-overlay: hsla(153, 46%, 4%, 0.72);
+}
+
+:root {
+  --sl-content-width: 52rem;
+  --sl-text-body: 1.02rem;
+  --sl-line-height: 1.85;
+}
+
+.site-title img {
+  padding: 0.08rem;
+  border-radius: 0.55rem;
+}
+
+.hero h1[data-page-title] {
+  flex: 0 0 auto;
+  width: min(20rem, 72vw);
+  min-width: min(20rem, 72vw);
+  max-width: min(20rem, 72vw);
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  color: transparent;
+  font-size: 0;
+  background: url("/brand/shulin-wordmark.png") left center / contain no-repeat;
+}
+
+[data-theme="dark"] .brand-wordmark,
+[data-theme="dark"] .hero h1[data-page-title] {
+  filter: brightness(1.35) saturate(1.08);
+}
+
+.hero {
+  background:
+    radial-gradient(
+      circle at 12% 18%,
+      color-mix(in srgb, var(--sl-color-accent) 18%, transparent),
+      transparent 42%
+    );
+  border-radius: 1rem;
+}
+
+.sl-markdown-content {
+  line-height: 1.85;
+}
+
+.sl-markdown-content p,
+.sl-markdown-content li {
+  text-wrap: pretty;
+}
+
+.sl-markdown-content h2 {
+  scroll-margin-top: 6rem;
+  border-bottom: 1px solid var(--sl-color-hairline-light);
+  padding-bottom: 0.35rem;
+}
+
+.sl-markdown-content h3 {
+  scroll-margin-top: 6rem;
+}
+
+.sl-markdown-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.sl-markdown-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 0.6rem;
+  box-shadow: 0 0.25rem 1.2rem rgb(0 0 0 / 8%);
+}
+
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.3rem;
+}
+
+.sl-markdown-content code {
+  overflow-wrap: anywhere;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin-block: 2rem;
+}
+
+.resource-card {
+  display: flex;
+  min-height: 10rem;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  color: var(--sl-color-text);
+  text-decoration: none;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--sl-color-accent) 11%, transparent), transparent 70%),
+    var(--sl-color-bg-nav);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.8rem;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.resource-card:hover,
+.resource-card:focus-visible {
+  border-color: var(--sl-color-accent);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 10%);
+  transform: translateY(-2px);
+}
+
+.resource-card strong {
+  color: var(--sl-color-white);
+  font-size: 1.05rem;
+}
+
+.resource-card span {
+  color: var(--sl-color-gray-3);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 50rem) {
+  :root {
+    --sl-text-body: 1rem;
+    --sl-line-height: 1.8;
+  }
+
+  .sl-markdown-content table {
+    font-size: 0.92rem;
+  }
+
+  .sl-markdown-content img {
+    border-radius: 0.4rem;
+  }
+
+  .katex {
+    font-size: 1.02em;
+  }
+
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-card {
+    min-height: auto;
+  }
+}
+
+@media print {
+  .sl-sidebar,
+  .sl-container > nav,
+  .right-sidebar,
+  header {
+    display: none !important;
+  }
+
+  :root {
+    --sl-content-width: 100%;
+  }
+
+  .sl-markdown-content {
+    color: #111;
+  }
+
+  .katex-display {
+    overflow: visible;
+  }
+
+  .sl-markdown-content img {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

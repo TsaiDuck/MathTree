@@ -1,0 +1,56 @@
+---
+import brandMark from "../assets/shulin-logo.png";
+import wordmark from "../assets/shulin-wordmark.png";
+
+const { siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title brand-title sl-flex" aria-label="数林">
+  <img
+    class="brand-mark"
+    src={brandMark.src}
+    width={brandMark.width}
+    height={brandMark.height}
+    alt=""
+  />
+  <img
+    class="brand-wordmark"
+    src={wordmark.src}
+    width={wordmark.width}
+    height={wordmark.height}
+    alt=""
+  />
+</a>
+
+<style>
+  .brand-title {
+    gap: 0.55rem;
+  }
+
+  .brand-title img {
+    width: auto;
+    object-fit: contain;
+  }
+
+  .brand-mark {
+    height: 2.35rem;
+  }
+
+  .brand-wordmark {
+    height: 2.3rem;
+  }
+
+  @media (max-width: 30rem) {
+    .brand-title {
+      gap: 0.4rem;
+    }
+
+    .brand-mark {
+      height: 2rem;
+    }
+
+    .brand-wordmark {
+      height: 2rem;
+    }
+  }
+</style>

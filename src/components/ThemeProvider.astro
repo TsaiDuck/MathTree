@@ -1,0 +1,13 @@
+{/* Keep the site in the light green theme until the visitor chooses a theme. */}
+<script is:inline>
+  (() => {
+    const storedTheme =
+      typeof localStorage !== "undefined" &&
+      localStorage.getItem("starlight-theme");
+    const theme = storedTheme === "dark" ? "dark" : "light";
+    if (!storedTheme && typeof localStorage !== "undefined") {
+      localStorage.setItem("starlight-theme", theme);
+    }
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
